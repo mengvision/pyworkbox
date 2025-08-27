@@ -37,7 +37,7 @@ import os
 
 def fetch_data_from_db(tbl_name, order_sql, db_name, batch_size=20000, batch_no=0):
     db_host = os.getenv('DB_HOST', 'localhost')
-    db_port = os.getenv('DB_PORT', 3306)
+    db_port = int(os.getenv('DB_PORT', 3306))
     db_database = os.getenv('DB_NAME')
     db_user = os.getenv('DB_USER')
     db_password = os.getenv('DB_PASSWORD')
@@ -110,7 +110,7 @@ def concat_tbl_data(tbl_name, rounds):
 
 def fetch_dataframe(sql, db_name='rpt'):
     db_host = os.getenv('DB_HOST','localhost')
-    db_port = os.getenv('DB_PORT', 3306)
+    db_port = int(os.getenv('DB_PORT', 3306))
     db_database = os.getenv('DB_NAME')
     db_user = os.getenv('DB_USER')
     db_password = os.getenv('DB_PASSWORD')
@@ -162,7 +162,7 @@ def df2db(df_input, db_name, tbl_name, mode='replace'):
     col_names = df.columns.to_list()
 
     db_host = os.getenv('DB_HOST','localhost')
-    db_port = os.getenv('DB_PORT', 3306)
+    db_port = int(os.getenv('DB_PORT', 3306))
     db_database = os.getenv('DB_NAME')
     db_user = os.getenv('DB_USER')
     db_password = os.getenv('DB_PASSWORD')
