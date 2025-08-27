@@ -51,7 +51,7 @@ from .core import (
     get_last_day_of_previous_month
 )
 
-__version__ = "0.0.2" # 定义版本号
+__version__ = "0.0.3" # 定义版本号
 
 __all__ = [
     'timer',
